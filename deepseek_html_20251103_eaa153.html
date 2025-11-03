@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заповедники Урала</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { height: 100vh; width: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="reserves.js"></script>
+    <script>
+        // Инициализация карты с центром на Урале
+        var map = L.map('map').setView([58.5, 59.0], 5);
+
+        // Добавление подложки (фона) карты
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Добавление заповедников на карту из файла reserves.js
+        for (var i = 0; i < reserves.length; i++) {
+            var reserve = reserves[i];
+            var marker = L.marker(reserve.coords).addTo(map);
+            marker.bindPopup(`
+                <h3>${reserve.name}</h3>
+                <p><strong>Статус:</strong> ${reserve.type}</p>
+                <p>${reserve.description}</p>
+                <p><strong>Адрес:</strong> ${reserve.address}</p>
+                <a href="${reserve.website}" target="_blank">Сайт заповедника</a>
+            `);
+        }
+    </script>
+</body>
+</html>
